@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casio Classwiz Payback Programme</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="card">
+    <h1 class="logo">CASIO</h1>
+
+    <section class="programme">
+      <h2><span class="gold">Classwiz Payback</span><br />Programme.</h2>
+    </section>
+
+    <p class="unlock">
+      Unlock Cashback with every<br />
+      <span class="gold">Casio fx-991CW Calculator*</span>
+    </p>
+
+    <!-- Calculator illustration (pure CSS) -->
+    <div class="calc" aria-label="Casio fx-991CW calculator">
+      <div class="calc-brand">CASIO<br />fx-991CW</div>
+      <div class="calc-screen">
+        <b>Calculate</b>
+        <span>Equation</span><span>Complex</span>
+        <span>Statistics</span><span>Table</span>
+      </div>
+      <div class="keys">
+        <i class="gold-key">SHIFT</i><i class="grey">OPTN</i><i class="grey">VARS</i><i class="plain">MENU</i>
+        <i>x²</i><i>√</i><i>log</i><i>ln</i>
+        <i>sin</i><i>cos</i><i>tan</i><i>÷</i>
+        <i>7</i><i>8</i><i>9</i><i>×</i>
+        <i>4</i><i>5</i><i>6</i><i>−</i>
+        <i>1</i><i>2</i><i>3</i><i>+</i>
+        <i>0</i><i>.</i><i>Ans</i><i class="gold-key">EXE</i>
+      </div>
+    </div>
+
+    <p class="reward">Get rewarded for choosing smart.</p>
+
+    <section class="claim">
+      <p class="claim-title">Scan to Claim Your</p>
+      <span class="pill">CASHBACK</span>
+      <div class="qr"><svg id="qr" viewBox="0 0 29 29" shape-rendering="crispEdges"></svg></div>
+      <p class="worth">Worth up to</p>
+      <p class="amount">₹1695</p>
+    </section>
+
+    <footer class="terms">
+      <p>*T&amp;C applies</p>
+      <p>*Product image shown for representation purpose only. Actual Product may vary.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Decorative QR-style pattern (placeholder — replace with a real QR image)
+    const svg = document.getElementById("qr");
+    const N = 29, ns = "http://www.w3.org/2000/svg";
+    const rect = (x, y, w, h, fill) => {
+      const r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", x); r.setAttribute("y", y);
+      r.setAttribute("width", w); r.setAttribute("height", h);
+      r.setAttribute("fill", fill);
+      svg.appendChild(r);
+    };
+    const finder = (x, y) => {
+      rect(x, y, 7, 7, "#12262e");
+      rect(x + 1, y + 1, 5, 5, "#fff");
+      rect(x + 2, y + 2, 3, 3, "#12262e");
+    };
+    const inFinder = (x, y) =>
+      (x < 8 && y < 8) || (x > N - 9 && y < 8) || (x < 8 && y > N - 9);
+    let seed = 7;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let y = 0; y < N; y++)
+      for (let x = 0; x < N; x++)
+        if (!inFinder(x, y) && rnd() > 0.5) rect(x, y, 1, 1, "#12262e");
+    finder(0, 0); finder(N - 7, 0); finder(0, N - 7);
+  </script>
+</body>
+</html>
